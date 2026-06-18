@@ -1,0 +1,454 @@
+:root {
+    --navy: #1a237e;
+    --green: #2e7d32;
+    --formula-bg: #f5f5f5;
+    --border: #d0d4e8;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #ffffff;
+    color: #1c1c1c;
+    line-height: 1.55;
+  }
+
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+  }
+
+  header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: 700;
+  }
+
+  header p {
+    margin: 0;
+    font-size: clamp(14px, 2.5vw, 17px);
+    color: #c5cae9;
+    font-weight: 400;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #eceff8;
+    padding: 14px 12px;
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  nav button {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border: 2px solid var(--navy);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--navy);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease;
+  }
+
+  nav button:hover {
+    background: #dfe3f5;
+  }
+
+  nav button.active {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 18px 60px;
+  }
+
+  section.tab {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  section.tab.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    color: var(--navy);
+    font-size: clamp(20px, 3.5vw, 26px);
+    border-bottom: 3px solid var(--green);
+    padding-bottom: 8px;
+    margin-top: 0;
+  }
+
+  h3 {
+    color: var(--navy);
+    font-size: clamp(17px, 3vw, 19px);
+    margin-top: 30px;
+  }
+
+  p {
+    font-size: 16px;
+    color: #2a2a2a;
+  }
+
+  ul {
+    padding-left: 22px;
+  }
+
+  li {
+    margin-bottom: 6px;
+  }
+
+  .formula-box {
+    background: var(--formula-bg);
+    border-left: 5px solid var(--green);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    overflow-x: auto;
+    font-size: 17px;
+    color: #1c1c1c;
+  }
+
+  .formula-box .label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .calc-box {
+    background: #fff;
+    border: 2px solid var(--navy);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 24px 0;
+  }
+
+  .calc-box h4 {
+    margin: 0 0 14px;
+    color: var(--navy);
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .calc-box h4::before {
+    content: "⚙";
+    color: var(--green);
+  }
+
+  .field-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .field {
+    flex: 1 1 140px;
+    min-width: 120px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+  }
+
+  .field input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1.5px solid #aab1d6;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #1c1c1c;
+    background: #fafbff;
+  }
+
+  .field input:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+  }
+
+  .calc-box button {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: var(--green);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .calc-box button:hover {
+    background: #245d27;
+  }
+
+  .result {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: var(--formula-bg);
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    min-height: 24px;
+  }
+
+  .result .unit {
+    color: var(--green);
+  }
+
+  .result.empty {
+    color: #888;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .note {
+    font-size: 13.5px;
+    color: #666;
+    margin-top: 8px;
+  }
+
+  footer {
+    text-align: center;
+    background: var(--navy);
+    color: #c5cae9;
+    padding: 18px 12px;
+    font-size: 14px;
+  }
+
+  .ai-intro-list {
+    background: var(--formula-bg);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+  }
+
+  .ai-intro-list li {
+    margin-bottom: 4px;
+  }
+
+  .chat-box {
+    border: 2px solid var(--navy);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 18px;
+  }
+
+  .chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 440px;
+    overflow-y: auto;
+    background: #fafbff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  .msg.assistant {
+    align-self: flex-start;
+    background: #eceff8;
+    border: 1px solid var(--border);
+    color: #1c1c1c;
+  }
+
+  .msg.user {
+    align-self: flex-end;
+    background: #e3f2e4;
+    border: 1px solid var(--green);
+    color: #1c1c1c;
+  }
+
+  .msg.loading {
+    font-style: italic;
+    color: #777;
+  }
+
+  .chat-input-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .chat-input-row textarea {
+    flex: 1 1 200px;
+    min-height: 48px;
+    max-height: 140px;
+    padding: 10px 12px;
+    border: 1.5px solid #aab1d6;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #1c1c1c;
+    background: #fafbff;
+    resize: vertical;
+  }
+
+  .chat-input-row textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+  }
+
+  .chat-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-secondary {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border: 2px solid var(--navy);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--navy);
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    background: #eceff8;
+  }
+
+  .image-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fafbff;
+    border: 1.5px dashed var(--green);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+
+  .image-preview img {
+    max-height: 70px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .remove-image-btn {
+    margin-left: auto;
+    border: none;
+    background: #fff;
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+  }
+
+  .remove-image-btn:hover {
+    background: #eceff8;
+  }
+
+  .msg img.msg-thumb {
+    display: block;
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+
+  .api-key-box {
+    background: var(--formula-bg);
+    border: 1.5px dashed var(--green);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .api-key-box a {
+    color: var(--navy);
+    text-decoration: underline;
+  }
+
+  .api-key-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .api-key-row input {
+    flex: 1 1 220px;
+    padding: 9px 10px;
+    border: 1.5px solid #aab1d6;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    color: #1c1c1c;
+  }
+
+  .api-key-row input:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+  }
+
+  @media (max-width: 480px) {
+    nav {
+      gap: 6px;
+      padding: 10px 8px;
+    }
+    nav button {
+      padding: 9px 14px;
+      font-size: 13.5px;
+    }
+    .calc-box {
+      padding: 16px 14px;
+    }
+  }
